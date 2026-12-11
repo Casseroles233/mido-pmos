@@ -214,7 +214,7 @@ jobs:
       - name: Clone pmbootstrap
         run: |
           sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config git clone --depth 1 \
-            https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git \
+            https://gitlab.nura.eco/nura/pmbootstrap.git \
             /home/pmos/pmbootstrap
           echo "pmbootstrap version: $(sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config python3 /home/pmos/pmbootstrap/pmbootstrap.py --version)"
 
@@ -225,7 +225,7 @@ jobs:
         run: |
           CHANNEL="${{ steps.params.outputs.channel }}"
           sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config git clone --depth 1 -b main \
-            https://gitlab.postmarketos.org/postmarketOS/pmaports.git \
+            https://gitlab.nura.eco/nura/pmaports.git \
             /home/pmos/pmaports
           if [[ "$CHANNEL" != "edge" ]]; then
             sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config git -C /home/pmos/pmaports fetch --depth 1 origin "$CHANNEL"
@@ -239,7 +239,7 @@ jobs:
         run: |
           sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config mkdir -p /home/pmos/.config
           sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config mkdir -p /home/pmos/.local/var/pmbootstrap
-          sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config sh -c "echo 8 > /home/pmos/.local/var/pmbootstrap/version"
+          sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config sh -c "echo 9 > /home/pmos/.local/var/pmbootstrap/version"
           # Strip default ACLs from work directory
           sudo setfacl -bnR /home/pmos/.local/var/pmbootstrap || true
           sudo tee /home/pmos/.config/pmbootstrap_v3.cfg > /dev/null << 'EOF'
@@ -265,7 +265,7 @@ jobs:
 
           EOF
           sudo chown pmos:pmos /home/pmos/.config/pmbootstrap_v3.cfg
-          sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config python3 /home/pmos/pmbootstrap/pmbootstrap.py config
+          sudo -u pmos env HOME=/home/pmos XDG_CONFIG_HOME=/home/pmos/.config python3 /home/pmos/pmbootstrap/pmbootstrap.py -y config
 
       # ────────────────────────────────────────────────────────────────────────
       # 7. Set UI and extra packages for chosen variant
