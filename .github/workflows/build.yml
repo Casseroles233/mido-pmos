@@ -204,6 +204,9 @@ jobs:
           sudo usermod -aG disk pmos 2>/dev/null || true
           # Strip default ACLs from /home/pmos to prevent permission inheritance bugs
           sudo setfacl -bnR /home/pmos || true
+          # Allow pmos to traverse the runner workspace (sudo keeps cwd)
+          sudo chmod a+x /home/runner || true
+          sudo chmod -R a+rX /home/runner/work || true
 
       # ────────────────────────────────────────────────────────────────────────
       # 5. Clone pmbootstrap
